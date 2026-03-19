@@ -1,3 +1,75 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@import 'tailwindcss';
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 min-h-screen;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-3 rounded-xl
+           hover:from-indigo-600 hover:to-purple-700 transition-all duration-300
+           shadow-lg hover:shadow-xl transform hover:-translate-y-0.5
+           font-semibold tracking-wide;
+  }
+
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-400 to-red-600 text-white px-3 py-2 rounded-lg
+           hover:from-red-500 hover:to-red-700 transition-all duration-300
+           shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+  }
+
+  .btn-edit {
+    @apply bg-gradient-to-r from-amber-400 to-orange-500 text-white px-3 py-2 rounded-lg
+           hover:from-amber-500 hover:to-orange-600 transition-all duration-300
+           shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20;
+  }
+
+  .input-field {
+    @apply w-full px-5 py-3.5 rounded-xl border-2 border-indigo-200
+           focus:border-indigo-500 focus:ring-4 focus:ring-indigo-200
+           outline-none transition-all duration-300 bg-white/80
+           placeholder-gray-400 text-gray-700 text-lg;
+  }
+
+  .filter-btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-300
+           hover:bg-indigo-100 text-gray-600;
+  }
+
+  .filter-btn-active {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-300
+           bg-indigo-500 text-white shadow-md;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-indigo-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-indigo-400;
+}
